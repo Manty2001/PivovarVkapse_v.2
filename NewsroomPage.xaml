@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PivovarVkapse.NewsroomPage"
+             Title="Aktuality"
+             BackgroundColor="{StaticResource ZichovecWhite}">
+
+    <ScrollView Padding="20">
+        <VerticalStackLayout Spacing="15">
+
+            <Label Text="NEWSROOM &amp; AKCE"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource ZichovecBlack}" />
+
+            <Label Text="Co se právě děje v pivovaru a jaké chystáme novinky:"
+                   FontSize="14"
+                   TextColor="#666666" />
+
+            <!-- Seznam aktualit -->
+            <CollectionView x:Name="NewsCollectionView"
+                            SelectionMode="None">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Stroke="{StaticResource ZichovecBlack}"
+                                StrokeThickness="2"
+                                BackgroundColor="{StaticResource ZichovecWhite}"
+                                StrokeShape="RoundRectangle 12"
+                                Margin="0,0,0,15"
+                                Padding="15">
+                            <VerticalStackLayout Spacing="8">
+                                <Grid ColumnDefinitions="*, Auto">
+                                    <Label Grid.Column="0"
+                                           Text="{Binding Datum}"
+                                           FontSize="12"
+                                           FontAttributes="Bold"
+                                           TextColor="{StaticResource ZichovecGreen}" />
+                                    <Label Grid.Column="1"
+                                           Text="{Binding Tag}"
+                                           FontSize="10"
+                                           TextColor="#888888" />
+                                </Grid>
+
+                                <Label Text="{Binding Titulek}"
+                                       FontSize="18"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource ZichovecBlack}" />
+
+                                <Label Text="{Binding Obsah}"
+                                       FontSize="14"
+                                       TextColor="#333333" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

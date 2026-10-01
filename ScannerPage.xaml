@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PivovarVkapse.ScannerPage"
+             Title="AI Scanner"
+             BackgroundColor="{StaticResource ZichovecWhite}">
+
+    <ScrollView Padding="20">
+        <VerticalStackLayout Spacing="20">
+
+            <!-- Záhlaví -->
+            <Label Text="SKENER PIVA"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource ZichovecBlack}" />
+
+            <Label Text="Vyfoť a poznej své pivo"
+                   FontSize="14"
+                   TextColor="#666666" />
+
+            <!-- Náhled vybrané/vyfotografované fotky -->
+            <Border Stroke="{StaticResource ZichovecBlack}"
+                    StrokeThickness="2"
+                    StrokeShape="RoundRectangle 12"
+                    HeightRequest="250"
+                    BackgroundColor="#F5F5F5">
+                <Image x:Name="SelectedImage"
+                       Aspect="AspectFit"
+                       Source="dotnet_bot.png" />
+            </Border>
+
+            <!-- Tlačítka pro akce -->
+            <Grid ColumnDefinitions="*, *" ColumnSpacing="15">
+                <Button Grid.Column="0"
+                        Text="Vyfotit"
+                        BackgroundColor="{StaticResource ZichovecBlack}"
+                        TextColor="{StaticResource ZichovecWhite}"
+                        FontAttributes="Bold"
+                        CornerRadius="8"
+                        Clicked="OnTakePhotoClicked" />
+
+                <Button Grid.Column="1"
+                        Text="Z galerie"
+                        BackgroundColor="{StaticResource ZichovecBlack}"
+                        TextColor="{StaticResource ZichovecWhite}"
+                        FontAttributes="Bold"
+                        CornerRadius="8"
+                        Clicked="OnPickPhotoClicked" />
+            </Grid>
+
+            <!-- Tlačítko pro spuštění analýzy -->
+            <Button x:Name="AnalyzeButton"
+                    Text="Poznej co piješ"
+                    BackgroundColor="{StaticResource ZichovecGreen}"
+                    TextColor="{StaticResource ZichovecBlack}"
+                    FontAttributes="Bold"
+                    FontSize="16"
+                    CornerRadius="8"
+                    IsEnabled="False"
+                    Clicked="OnAnalyzeClicked" />
+
+            <!-- Indikátor načítání -->
+            <ActivityIndicator x:Name="LoadingIndicator"
+                               IsRunning="False"
+                               IsVisible="False"
+                               Color="{StaticResource ZichovecGreen}" />
+
+            <!-- Výsledek AI analýzy -->
+            <Border x:Name="ResultBorder"
+                    IsVisible="False"
+                    Stroke="{StaticResource ZichovecGreen}"
+                    StrokeThickness="2"
+                    BackgroundColor="{StaticResource ZichovecWhite}"
+                    StrokeShape="RoundRectangle 12"
+                    Padding="15">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Výsledek hledání"
+                           FontSize="12"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource ZichovecGreen}" />
+
+                    <Label x:Name="ResultTitleLabel"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource ZichovecBlack}" />
+
+                    <Label x:Name="ResultDescriptionLabel"
+                           FontSize="14"
+                           TextColor="#333333" />
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

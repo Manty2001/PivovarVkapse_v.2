@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PivovarVkapse.BeerDetailPage"
+             Title="Detail piva"
+             BackgroundColor="{StaticResource ZichovecWhite}">
+
+    <ScrollView Padding="25">
+        <VerticalStackLayout Spacing="20">
+
+            <!-- Náhled piva / Etikety -->
+            <Border BackgroundColor="{StaticResource ZichovecGreen}"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 16"
+                    HeightRequest="220"
+                    HorizontalOptions="FillAndExpand" />
+
+            <!-- Název a Styl -->
+            <VerticalStackLayout Spacing="5">
+                <Label x:Name="BeerNameLabel"
+                       FontSize="28"
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource ZichovecBlack}" />
+
+                <Border BackgroundColor="{StaticResource ZichovecGreen}"
+                        HorizontalOptions="Start"
+                        Padding="10,4"
+                        StrokeShape="RoundRectangle 6">
+                    <Label x:Name="BeerStyleLabel"
+                           FontSize="12"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource ZichovecBlack}" />
+                </Border>
+            </VerticalStackLayout>
+
+            <!-- Mřížka s parametry (Alkohol, Stupňovitost, Chmely) -->
+            <Border Stroke="{StaticResource ZichovecBlack}"
+                    StrokeThickness="1.5"
+                    StrokeShape="RoundRectangle 12"
+                    Padding="15">
+                <Grid ColumnDefinitions="*, *, *" RowDefinitions="Auto, Auto" RowSpacing="5">
+                    <Label Text="Alkohol" FontSize="12" TextColor="#666666" Grid.Column="0"/>
+                    <Label Text="EPM" FontSize="12" TextColor="#666666" Grid.Column="1"/>
+                    <Label Text="Chmely" FontSize="12" TextColor="#666666" Grid.Column="2"/>
+
+                    <Label x:Name="BeerAlcoholLabel" FontAttributes="Bold" TextColor="{StaticResource ZichovecBlack}" Grid.Row="1" Grid.Column="0"/>
+                    <Label x:Name="BeerDegreesLabel" FontAttributes="Bold" TextColor="{StaticResource ZichovecBlack}" Grid.Row="1" Grid.Column="1"/>
+                    <Label x:Name="BeerHopsLabel" FontAttributes="Bold" TextColor="{StaticResource ZichovecBlack}" Grid.Row="1" Grid.Column="2"/>
+                </Grid>
+            </Border>
+
+            <!-- Povídání o pivu -->
+            <VerticalStackLayout Spacing="8">
+                <Label Text="O PIVU"
+                       FontAttributes="Bold"
+                       FontSize="16"
+                       TextColor="{StaticResource ZichovecBlack}" />
+
+                <Label x:Name="BeerDescriptionLabel"
+                       FontSize="14"
+                       TextColor="#333333"
+                       LineBreakMode="WordWrap" />
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

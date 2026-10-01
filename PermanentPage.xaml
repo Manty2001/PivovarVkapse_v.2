@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PivovarVkapse.PermanentPage"
+             Title="Stálá nabídka"
+             BackgroundColor="{StaticResource ZichovecWhite}">
+
+    <ScrollView Padding="20">
+        <VerticalStackLayout Spacing="15">
+            
+            <Label Text="STÁLÁ NABÍDKA"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource ZichovecBlack}"
+                   Margin="0,10,0,10" />
+
+            <!-- Seznam piv -->
+            <CollectionView x:Name="BeersCollectionView"
+                            SelectionMode="Single"
+                            SelectionChanged="OnBeerSelected">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <!-- Karta piva v našem designu -->
+                        <Border Stroke="{StaticResource ZichovecBlack}"
+                                StrokeThickness="2"
+                                BackgroundColor="{StaticResource ZichovecWhite}"
+                                StrokeShape="RoundRectangle 12"
+                                Margin="0,0,0,15"
+                                Padding="15">
+                            <Grid ColumnDefinitions="Auto, *" ColumnSpacing="15">
+                                
+                                <!-- Placeholder pro fotku piva -->
+                                <Border Grid.Column="0" 
+                                        BackgroundColor="{StaticResource ZichovecGreen}"
+                                        StrokeShape="RoundRectangle 8"
+                                        WidthRequest="70"
+                                        HeightRequest="70" />
+
+                                <!-- Detaily piva -->
+                                <VerticalStackLayout Grid.Column="1" Spacing="4" VerticalOptions="Center">
+                                    <Label Text="{Binding Name}" 
+                                           FontAttributes="Bold" 
+                                           FontSize="18" 
+                                           TextColor="{StaticResource ZichovecBlack}" />
+                                    
+                                    <!-- Green Badge pro styl -->
+                                    <HorizontalStackLayout Spacing="6">
+                                        <Border BackgroundColor="{StaticResource ZichovecGreen}"
+                                                Padding="6,2"
+                                                StrokeShape="RoundRectangle 4">
+                                            <Label Text="{Binding Style}" 
+                                                   FontSize="10" 
+                                                   FontAttributes="Bold" 
+                                                   TextColor="{StaticResource ZichovecBlack}" />
+                                        </Border>
+
+                                        <Label Text="{Binding Alcohol}" 
+                                               FontSize="12" 
+                                               TextColor="#666666" 
+                                               VerticalOptions="Center" />
+                                    </HorizontalStackLayout>
+                                </VerticalStackLayout>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PivovarVkapse.CatalogPage"
+             Title="Kolekce piv"
+             BackgroundColor="{StaticResource ZichovecWhite}">
+
+    <ScrollView Padding="20">
+        <VerticalStackLayout Spacing="15">
+
+            <Label Text="Dle pivních stylů"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource ZichovecBlack}" />
+
+            <Label Text="Prozkoumej nabídku"
+                   FontSize="14"
+                   TextColor="#666666" />
+
+            <!-- Seznam kategorií -->
+            <CollectionView x:Name="CategoriesCollectionView"
+                            SelectionMode="Single"
+                            SelectionChanged="OnCategorySelected">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Stroke="{StaticResource ZichovecBlack}"
+                                StrokeThickness="2"
+                                BackgroundColor="{StaticResource ZichovecWhite}"
+                                StrokeShape="RoundRectangle 12"
+                                Margin="0,0,0,12"
+                                Padding="15">
+                            <Grid ColumnDefinitions="*, Auto" VerticalOptions="Center">
+                                <VerticalStackLayout Grid.Column="0" Spacing="4">
+                                    <Label Text="{Binding Nazev}"
+                                           FontSize="18"
+                                           FontAttributes="Bold"
+                                           TextColor="{StaticResource ZichovecBlack}" />
+                                    <Label Text="{Binding Popis}"
+                                           FontSize="12"
+                                           TextColor="#555555" />
+                                </VerticalStackLayout>
+
+                                <Label Grid.Column="1"
+                                       Text="➔"
+                                       FontSize="20"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource ZichovecGreen}"
+                                       VerticalOptions="Center" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
