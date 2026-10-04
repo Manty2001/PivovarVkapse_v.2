@@ -31,6 +31,11 @@
         <Tab Title="Novinky">
             <ShellContent Title="Novinky" ContentTemplate="{DataTemplate local:NewsroomPage}" />
         </Tab>
+
+        <!-- 6.Kartel -->
+        <Tab Title="Kartel">
+            <ShellContent Title="Kartel" ContentTemplate="{DataTemplate local:KartelPage}" />
+        </Tab>
     </TabBar>
 
 </Shell>

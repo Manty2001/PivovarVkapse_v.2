@@ -4,59 +4,38 @@
              x:Class="PivovarVkapse.MainPage"
              BackgroundColor="{StaticResource ZichovecWhite}">
 
-    <ScrollView>
-        <VerticalStackLayout Spacing="25" Padding="30,50,30,30" VerticalOptions="Center">
+    <ScrollView Padding="20">
+        <VerticalStackLayout Spacing="25" VerticalOptions="Center">
 
-            <!-- Logo / Ikona -->
-            <Border BackgroundColor="{StaticResource ZichovecGreen}"
-                    StrokeThickness="0"
-                    StrokeShape="RoundRectangle 24"
-                    WidthRequest="120"
-                    HeightRequest="120"
-                    HorizontalOptions="Center">
-                
-                <!-- Vnitřní černý štítek z loga -->
-                <Path Data="M 20,45 L 35,15 L 50,45 L 50,70 L 20,70 Z" 
-                      Fill="{StaticResource ZichovecBlack}" 
-                      HorizontalOptions="Center" 
-                      VerticalOptions="Center"
-                      Aspect="Uniform"
-                      WidthRequest="50"
-                      HeightRequest="50"/>
-            </Border>
+            <!-- Hlavní Logo Pivovaru -->
+            <Image Source="logo_zichovec.png"
+                   HeightRequest="140"
+                   Aspect="AspectFit"
+                   HorizontalOptions="Center" />
 
-            <!-- Přivítání -->
-            <VerticalStackLayout Spacing="8">
-                <Label Text="Vítej kámo v pivovaru a v mé aplikaci!"
-                       FontSize="18"
-                       FontAttributes="Bold"
-                       TextColor="{StaticResource ZichovecBlack}"
-                       HorizontalOptions="Center" />
+            <Label Text="PIVOVAR V KAPSE"
+                   FontSize="28"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   TextColor="{StaticResource ZichovecBlack}" />
 
-                <Label Text="ZICHOVEC"
-                       FontSize="36"
-                       FontAttributes="Bold"
-                       TextColor="{StaticResource ZichovecGreen}"
-                       HorizontalOptions="Center" />
-            </VerticalStackLayout>
-
-            <!-- Krátký text -->
-            <Label Text="Je to jen testová aplikace, nejde o reklamu ani o propagaci. Je to jen ukáázka mých možností :) Timmi"
-                   FontSize="14"
-                   TextColor="#555555"
+            <Label Text="Je to zatím jen testová aplikace, při které se učím programování, nejde o reklamu ani propagaci."
+                   FontSize="16"
+                   HorizontalOptions="Center"
                    HorizontalTextAlignment="Center"
-                   Margin="10,0" />
+                   TextColor="#666666" />
 
-            <!-- Rychlé akční tlačítko -->
-            <Button Text="PROZKOUMAT NABÍDKU"
-                    BackgroundColor="{StaticResource ZichovecBlack}"
-                    TextColor="{StaticResource ZichovecGreen}"
+            <!-- Tlačítko pro přesměrování na Nabídku -->
+            <Button Text="Prozkoumat nabídku"
+                    BackgroundColor="{StaticResource ZichovecGreen}"
+                    TextColor="{StaticResource ZichovecBlack}"
                     FontAttributes="Bold"
-                    CornerRadius="12"
-                    HeightRequest="55"
-                    Margin="0,20,0,0" />
+                    FontSize="18"
+                    CornerRadius="10"
+                    HeightRequest="50"
+                    Margin="0,10,0,0"
+                    Clicked="OnExploreClicked" />
 
         </VerticalStackLayout>
     </ScrollView>
-
 </ContentPage>
